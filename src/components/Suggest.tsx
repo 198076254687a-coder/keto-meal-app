@@ -99,6 +99,9 @@ export function Suggest({ meals }: Props) {
 
       {result ? (
         <div className="result-card">
+          {result.imageDataUrl ? (
+            <img src={result.imageDataUrl} alt="" className="result-image" />
+          ) : null}
           <div className="result-name">{result.name}</div>
           <div className="chip-row">
             {result.tags.map((t) => (

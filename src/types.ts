@@ -15,6 +15,7 @@ export interface Meal {
   tags: MealTag[];
   memo?: string;
   isCustom: boolean;
+  imageDataUrl?: string;
 }
 
 export const ALL_MEAL_TIMES: MealTime[] = ["朝", "昼", "晩", "間食"];

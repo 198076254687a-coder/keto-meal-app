@@ -9,6 +9,7 @@ interface Props {
     mealTimes: MealTime[];
     tags: MealTag[];
     memo?: string;
+    imageDataUrl?: string;
   }) => void;
   onUpdate: (id: string, patch: Partial<Meal>) => void;
   onDelete: (id: string) => void;
@@ -55,6 +56,9 @@ export function MealList({ meals, onAdd, onUpdate, onDelete }: Props) {
             ) : (
               <>
                 <div className="meal-item-main">
+                  {m.imageDataUrl ? (
+                    <img src={m.imageDataUrl} alt="" className="meal-item-thumb" />
+                  ) : null}
                   <div className="meal-item-name">
                     {m.name}
                     {!m.isCustom ? <span className="badge">既定</span> : null}
