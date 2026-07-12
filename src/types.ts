@@ -6,7 +6,8 @@ export type MealTag =
   | "がっつり"
   | "軽め"
   | "コンビニ"
-  | "揚げ物代替";
+  | "揚げ物代替"
+  | "業務スーパー";
 
 export interface Meal {
   id: string;
@@ -31,6 +32,7 @@ export const ALL_TAGS: MealTag[] = [
   "軽め",
   "コンビニ",
   "揚げ物代替",
+  "業務スーパー",
 ];
 
 export type Sex = "male" | "female";
