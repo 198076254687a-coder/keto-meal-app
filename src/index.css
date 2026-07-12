@@ -1,0 +1,59 @@
+:root {
+  --text: #3f3a2f;
+  --text-h: #1c1a12;
+  --bg: #faf8f2;
+  --card-bg: #ffffff;
+  --border: #e3ddc9;
+  --accent: #3a7d44;
+  --accent-strong: #2c5f34;
+  --accent-bg: rgba(58, 125, 68, 0.1);
+  --warn: #c76b2c;
+  --warn-bg: rgba(199, 107, 44, 0.12);
+  --danger: #c0392b;
+
+  --sans: system-ui, "Hiragino Sans", "Yu Gothic", "Segoe UI", Roboto,
+    sans-serif;
+
+  font: 16px/150% var(--sans);
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #d9d4c4;
+    --text-h: #f5f2e8;
+    --bg: #14150f;
+    --card-bg: #1d1f16;
+    --border: #33351f;
+    --accent: #6fbf73;
+    --accent-strong: #8fd792;
+    --accent-bg: rgba(111, 191, 115, 0.15);
+    --warn: #e08a4c;
+    --warn-bg: rgba(224, 138, 76, 0.15);
+    --danger: #e0685a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+h1,
+h2 {
+  color: var(--text-h);
+  font-weight: 700;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
