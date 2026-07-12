@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/keto-meal-app/sw.js', { scope: '/keto-meal-app/' })})}
