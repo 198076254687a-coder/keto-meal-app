@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import type { DiaryEntry, Meal, Profile } from "../types";
-import { calcTargets } from "../utils/nutrition";
-import { todayDateString } from "../utils/nutrition";
+import type { DiaryEntry, Meal, MealTime, Profile } from "../types";
+import { ALL_MEAL_TIMES } from "../types";
+import { calcTargets, currentMealTime, todayDateString } from "../utils/nutrition";
 import { NutrientMeter } from "./NutrientMeter";
 import { TrendChart } from "./TrendChart";
 import { PfcHistory } from "./PfcHistory";
@@ -23,6 +23,7 @@ export function Diary({ meals, profile, entries, onAdd, onRemove }: Props) {
   const [date, setDate] = useState(todayDateString());
   const [showAdd, setShowAdd] = useState(false);
   const [mode, setMode] = useState<"pattern" | "manual">("pattern");
+  const [entryMealTime, setEntryMealTime] = useState<MealTime>(currentMealTime());
   const [selectedMealId, setSelectedMealId] = useState("");
   const [servings, setServings] = useState("1");
   const [manualLabel, setManualLabel] = useState("");
@@ -62,12 +63,22 @@ export function Diary({ meals, profile, entries, onAdd, onRemove }: Props) {
     setManualP("");
     setManualF("");
     setManualC("");
+    setEntryMealTime(currentMealTime());
+  };
+
+  const handleSelectMeal = (id: string) => {
+    setSelectedMealId(id);
+    const meal = meals.find((m) => m.id === id);
+    if (meal && !meal.mealTimes.includes(entryMealTime)) {
+      setEntryMealTime(meal.mealTimes[0]);
+    }
   };
 
   const submitFromPattern = () => {
     if (!selectedMeal || servingsNum <= 0) return;
     onAdd({
       date,
+      mealTime: entryMealTime,
       label: servingsNum === 1 ? selectedMeal.name : `${selectedMeal.name} ×${servingsNum}`,
       servings: servingsNum,
       calories: Math.round((selectedMeal.calories ?? 0) * servingsNum),
@@ -84,6 +95,7 @@ export function Diary({ meals, profile, entries, onAdd, onRemove }: Props) {
     if (manualLabel.trim() === "") return;
     onAdd({
       date,
+      mealTime: entryMealTime,
       label: manualLabel.trim(),
       servings: 1,
       calories: toNum(manualCal),
@@ -159,13 +171,27 @@ export function Diary({ meals, profile, entries, onAdd, onRemove }: Props) {
             </button>
           </div>
 
+          <div className="field-label">時間帯</div>
+          <div className="chip-row">
+            {ALL_MEAL_TIMES.map((t) => (
+              <button
+                key={t}
+                type="button"
+                className={`chip ${entryMealTime === t ? "chip-active" : ""}`}
+                onClick={() => setEntryMealTime(t)}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+
           {mode === "pattern" ? (
             <>
               <div className="field-label">メニューを選ぶ</div>
               <select
                 className="text-input"
                 value={selectedMealId}
-                onChange={(e) => setSelectedMealId(e.target.value)}
+                onChange={(e) => handleSelectMeal(e.target.value)}
               >
                 <option value="">選択してください</option>
                 {meals.map((m) => (
@@ -278,7 +304,10 @@ export function Diary({ meals, profile, entries, onAdd, onRemove }: Props) {
         {dayEntries.map((e) => (
           <li key={e.id} className="meal-item">
             <div className="meal-item-main">
-              <div className="meal-item-name">{e.label}</div>
+              <div className="meal-item-name">
+                <span className="badge">{e.mealTime}</span>
+                {e.label}
+              </div>
               <div className="meal-item-nutrition">
                 {e.calories}kcal ・ P{e.proteinG} F{e.fatG} C{e.carbG}
               </div>

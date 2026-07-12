@@ -1,14 +1,27 @@
 import { useCallback, useEffect, useState } from "react";
-import type { DiaryEntry } from "../types";
+import type { DiaryEntry, MealTime } from "../types";
 
 const STORAGE_KEY = "keto-meal-app:diary";
+
+function guessMealTimeFromId(id: string): MealTime {
+  const match = id.match(/^e-(\d+)$/);
+  const timestamp = match ? Number(match[1]) : Date.now();
+  const hour = new Date(timestamp).getHours();
+  if (hour < 10) return "朝";
+  if (hour < 15) return "昼";
+  if (hour < 21) return "晩";
+  return "間食";
+}
 
 function loadEntries(): DiaryEntry[] {
   const raw = localStorage.getItem(STORAGE_KEY);
   if (!raw) return [];
   try {
     const parsed = JSON.parse(raw) as DiaryEntry[];
-    return Array.isArray(parsed) ? parsed : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.map((e) =>
+      e.mealTime ? e : { ...e, mealTime: guessMealTimeFromId(e.id) },
+    );
   } catch {
     return [];
   }

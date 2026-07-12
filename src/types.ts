@@ -65,6 +65,7 @@ export interface Targets {
 export interface DiaryEntry {
   id: string;
   date: string; // YYYY-MM-DD
+  mealTime: MealTime;
   label: string;
   servings: number;
   calories: number;

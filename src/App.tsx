@@ -7,6 +7,7 @@ import { Suggest } from "./components/Suggest";
 import { MealList } from "./components/MealList";
 import { Diary } from "./components/Diary";
 import { Settings } from "./components/Settings";
+import { calcTargets } from "./utils/nutrition";
 
 type Tab = "suggest" | "list" | "diary" | "settings";
 
@@ -15,6 +16,7 @@ function App() {
   const { meals, addMeal, updateMeal, deleteMeal } = useMeals();
   const { profile, updateProfile } = useProfile();
   const { entries, addEntry, removeEntry } = useDiary();
+  const targets = calcTargets(profile);
 
   return (
     <div className="app">
@@ -52,7 +54,9 @@ function App() {
       </nav>
 
       <main className="app-main">
-        {tab === "suggest" ? <Suggest meals={meals} /> : null}
+        {tab === "suggest" ? (
+          <Suggest meals={meals} entries={entries} targets={targets} onLog={addEntry} />
+        ) : null}
         {tab === "list" ? (
           <MealList
             meals={meals}

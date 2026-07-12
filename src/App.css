@@ -190,6 +190,29 @@ span.chip {
   opacity: 0.75;
 }
 
+.portion-suggestion {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--accent-bg);
+  border-radius: 10px;
+}
+
+.portion-suggestion-servings {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.portion-suggestion-note {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+.log-btn {
+  margin-top: 16px;
+}
+
 .result-empty {
   text-align: center;
   padding: 24px 12px;

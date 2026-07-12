@@ -1,4 +1,4 @@
-import type { ActivityLevel, GoalPhase, Profile, Targets } from "../types";
+import type { ActivityLevel, GoalPhase, MealTime, Profile, Targets } from "../types";
 
 const ACTIVITY_MULTIPLIER: Record<ActivityLevel, number> = {
   low: 1.2,
@@ -59,4 +59,12 @@ export function todayDateString(): string {
   const m = String(d.getMonth() + 1).padStart(2, "0");
   const day = String(d.getDate()).padStart(2, "0");
   return `${y}-${m}-${day}`;
+}
+
+export function currentMealTime(): MealTime {
+  const h = new Date().getHours();
+  if (h < 10) return "朝";
+  if (h < 15) return "昼";
+  if (h < 21) return "晩";
+  return "間食";
 }
