@@ -2,6 +2,7 @@ import type { Meal } from "../types";
 
 // 揚げ物に逃げがちな時のための「揚げ物代替」タグを中心に、
 // 高たんぱく・ケト寄り(調味料の糖質は無視)の定番パターン集。
+// カロリー・PFCは標準的な一人前の目安値(概算)。実際の量に応じて編集して使う。
 export const defaultMeals: Meal[] = [
   // 朝
   {
@@ -10,6 +11,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["朝"],
     tags: ["時短", "がっつり"],
     isCustom: false,
+    calories: 480,
+    proteinG: 28,
+    fatG: 38,
+    carbG: 6,
   },
   {
     id: "d-asa-2",
@@ -17,6 +22,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["朝"],
     tags: ["時短", "軽め"],
     isCustom: false,
+    calories: 320,
+    proteinG: 18,
+    fatG: 24,
+    carbG: 10,
   },
   {
     id: "d-asa-3",
@@ -24,6 +33,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["朝"],
     tags: ["時短", "軽め"],
     isCustom: false,
+    calories: 300,
+    proteinG: 30,
+    fatG: 16,
+    carbG: 8,
   },
   {
     id: "d-asa-4",
@@ -31,6 +44,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["朝"],
     tags: ["時短"],
     isCustom: false,
+    calories: 280,
+    proteinG: 20,
+    fatG: 18,
+    carbG: 6,
   },
   {
     id: "d-asa-5",
@@ -38,6 +55,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["朝", "昼"],
     tags: ["要調理", "がっつり"],
     isCustom: false,
+    calories: 350,
+    proteinG: 40,
+    fatG: 14,
+    carbG: 8,
   },
   {
     id: "d-asa-6",
@@ -45,6 +66,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["朝", "昼"],
     tags: ["時短", "コンビニ"],
     isCustom: false,
+    calories: 420,
+    proteinG: 32,
+    fatG: 30,
+    carbG: 2,
   },
   {
     id: "d-asa-7",
@@ -52,6 +77,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["朝"],
     tags: ["要調理"],
     isCustom: false,
+    calories: 380,
+    proteinG: 24,
+    fatG: 28,
+    carbG: 4,
   },
 
   // 昼
@@ -61,6 +90,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["昼"],
     tags: ["コンビニ", "時短"],
     isCustom: false,
+    calories: 420,
+    proteinG: 42,
+    fatG: 26,
+    carbG: 4,
   },
   {
     id: "d-hiru-2",
@@ -68,6 +101,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["昼", "晩"],
     tags: ["コンビニ"],
     isCustom: false,
+    calories: 380,
+    proteinG: 32,
+    fatG: 20,
+    carbG: 10,
   },
   {
     id: "d-hiru-3",
@@ -75,6 +112,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["昼", "晩"],
     tags: ["要調理"],
     isCustom: false,
+    calories: 450,
+    proteinG: 35,
+    fatG: 30,
+    carbG: 8,
   },
   {
     id: "d-hiru-4",
@@ -82,6 +123,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["昼"],
     tags: ["時短", "軽め"],
     isCustom: false,
+    calories: 400,
+    proteinG: 28,
+    fatG: 30,
+    carbG: 8,
   },
   {
     id: "d-hiru-5",
@@ -89,6 +134,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["昼", "晩"],
     tags: ["要調理", "がっつり"],
     isCustom: false,
+    calories: 500,
+    proteinG: 45,
+    fatG: 32,
+    carbG: 8,
   },
   {
     id: "d-hiru-6",
@@ -96,6 +145,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["昼", "晩"],
     tags: ["要調理"],
     isCustom: false,
+    calories: 380,
+    proteinG: 26,
+    fatG: 26,
+    carbG: 10,
   },
   {
     id: "d-hiru-7",
@@ -103,6 +156,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["昼"],
     tags: ["コンビニ", "時短"],
     isCustom: false,
+    calories: 450,
+    proteinG: 40,
+    fatG: 28,
+    carbG: 6,
   },
   {
     id: "d-hiru-8",
@@ -110,6 +167,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["昼", "晩"],
     tags: ["要調理"],
     isCustom: false,
+    calories: 400,
+    proteinG: 30,
+    fatG: 28,
+    carbG: 6,
   },
 
   // 晩 (ジム後の回復を意識)
@@ -119,6 +180,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["晩"],
     tags: ["要調理", "がっつり"],
     isCustom: false,
+    calories: 420,
+    proteinG: 48,
+    fatG: 20,
+    carbG: 8,
   },
   {
     id: "d-ban-2",
@@ -126,6 +191,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["晩"],
     tags: ["要調理", "がっつり"],
     isCustom: false,
+    calories: 520,
+    proteinG: 46,
+    fatG: 34,
+    carbG: 6,
   },
   {
     id: "d-ban-3",
@@ -133,6 +202,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["晩"],
     tags: ["要調理"],
     isCustom: false,
+    calories: 460,
+    proteinG: 38,
+    fatG: 30,
+    carbG: 8,
   },
   {
     id: "d-ban-4",
@@ -140,6 +213,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["晩"],
     tags: ["要調理"],
     isCustom: false,
+    calories: 350,
+    proteinG: 34,
+    fatG: 16,
+    carbG: 8,
   },
   {
     id: "d-ban-5",
@@ -147,6 +224,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["晩"],
     tags: ["要調理", "がっつり"],
     isCustom: false,
+    calories: 480,
+    proteinG: 40,
+    fatG: 26,
+    carbG: 12,
   },
   {
     id: "d-ban-6",
@@ -154,6 +235,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["晩"],
     tags: ["時短"],
     isCustom: false,
+    calories: 460,
+    proteinG: 40,
+    fatG: 30,
+    carbG: 10,
   },
   {
     id: "d-ban-7",
@@ -161,6 +246,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["晩"],
     tags: ["要調理", "軽め"],
     isCustom: false,
+    calories: 380,
+    proteinG: 38,
+    fatG: 20,
+    carbG: 8,
   },
 
   // 間食・補食
@@ -170,6 +259,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["間食"],
     tags: ["時短", "軽め"],
     isCustom: false,
+    calories: 180,
+    proteinG: 6,
+    fatG: 16,
+    carbG: 5,
   },
   {
     id: "d-kan-2",
@@ -177,6 +270,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["間食"],
     tags: ["時短", "軽め"],
     isCustom: false,
+    calories: 90,
+    proteinG: 6,
+    fatG: 7,
+    carbG: 1,
   },
   {
     id: "d-kan-3",
@@ -184,6 +281,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["間食"],
     tags: ["時短", "軽め"],
     isCustom: false,
+    calories: 80,
+    proteinG: 7,
+    fatG: 5,
+    carbG: 1,
   },
   {
     id: "d-kan-4",
@@ -191,6 +292,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["間食"],
     tags: ["時短", "コンビニ"],
     isCustom: false,
+    calories: 190,
+    proteinG: 15,
+    fatG: 9,
+    carbG: 12,
   },
   {
     id: "d-kan-5",
@@ -198,6 +303,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["間食"],
     tags: ["時短", "コンビニ"],
     isCustom: false,
+    calories: 120,
+    proteinG: 24,
+    fatG: 2,
+    carbG: 1,
   },
   {
     id: "d-kan-6",
@@ -205,6 +314,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["間食"],
     tags: ["時短", "軽め"],
     isCustom: false,
+    calories: 130,
+    proteinG: 0,
+    fatG: 14,
+    carbG: 0,
   },
   {
     id: "d-kan-7",
@@ -212,6 +325,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["間食"],
     tags: ["時短", "軽め"],
     isCustom: false,
+    calories: 160,
+    proteinG: 2,
+    fatG: 15,
+    carbG: 6,
   },
 
   // 揚げ物に逃げそうな時の代替 (どの時間帯でもOK)
@@ -222,6 +339,10 @@ export const defaultMeals: Meal[] = [
     tags: ["揚げ物代替", "時短"],
     memo: "サクサク食感が欲しい時の置き換え",
     isCustom: false,
+    calories: 110,
+    proteinG: 7,
+    fatG: 9,
+    carbG: 1,
   },
   {
     id: "d-age-2",
@@ -229,6 +350,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["間食"],
     tags: ["揚げ物代替", "時短"],
     isCustom: false,
+    calories: 300,
+    proteinG: 10,
+    fatG: 27,
+    carbG: 8,
   },
   {
     id: "d-age-3",
@@ -237,6 +362,10 @@ export const defaultMeals: Meal[] = [
     tags: ["揚げ物代替", "要調理", "がっつり"],
     memo: "皮目をしっかり焼いてパリパリ食感を出す",
     isCustom: false,
+    calories: 380,
+    proteinG: 42,
+    fatG: 20,
+    carbG: 2,
   },
   {
     id: "d-age-4",
@@ -244,6 +373,10 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["昼", "晩"],
     tags: ["揚げ物代替", "要調理", "がっつり"],
     isCustom: false,
+    calories: 360,
+    proteinG: 40,
+    fatG: 16,
+    carbG: 6,
   },
   {
     id: "d-age-5",
@@ -251,5 +384,9 @@ export const defaultMeals: Meal[] = [
     mealTimes: ["昼", "晩"],
     tags: ["揚げ物代替", "コンビニ", "時短"],
     isCustom: false,
+    calories: 300,
+    proteinG: 45,
+    fatG: 12,
+    carbG: 1,
   },
 ];

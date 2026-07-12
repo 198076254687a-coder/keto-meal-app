@@ -11,8 +11,18 @@ interface Props {
     tags: MealTag[];
     memo?: string;
     imageDataUrl?: string;
+    calories?: number;
+    proteinG?: number;
+    fatG?: number;
+    carbG?: number;
   }) => void;
   onCancel?: () => void;
+}
+
+function toNumberOrUndefined(v: string): number | undefined {
+  if (v.trim() === "") return undefined;
+  const n = Number(v);
+  return Number.isFinite(n) && n >= 0 ? n : undefined;
 }
 
 export function MealForm({ initial, onSubmit, onCancel }: Props) {
@@ -27,6 +37,19 @@ export function MealForm({ initial, onSubmit, onCancel }: Props) {
   );
   const [imageBusy, setImageBusy] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const [calories, setCalories] = useState(
+    initial?.calories != null ? String(initial.calories) : "",
+  );
+  const [proteinG, setProteinG] = useState(
+    initial?.proteinG != null ? String(initial.proteinG) : "",
+  );
+  const [fatG, setFatG] = useState(
+    initial?.fatG != null ? String(initial.fatG) : "",
+  );
+  const [carbG, setCarbG] = useState(
+    initial?.carbG != null ? String(initial.carbG) : "",
+  );
 
   const toggle = <T,>(list: T[], setList: (v: T[]) => void, v: T) => {
     setList(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
@@ -119,6 +142,58 @@ export function MealForm({ initial, onSubmit, onCancel }: Props) {
         ))}
       </div>
 
+      <div className="field-label">栄養値 (任意・1人前の目安)</div>
+      <div className="nutrition-input-grid">
+        <label>
+          <span>kcal</span>
+          <input
+            className="text-input"
+            type="number"
+            inputMode="numeric"
+            min="0"
+            value={calories}
+            onChange={(e) => setCalories(e.target.value)}
+            placeholder="420"
+          />
+        </label>
+        <label>
+          <span>P (g)</span>
+          <input
+            className="text-input"
+            type="number"
+            inputMode="numeric"
+            min="0"
+            value={proteinG}
+            onChange={(e) => setProteinG(e.target.value)}
+            placeholder="35"
+          />
+        </label>
+        <label>
+          <span>F (g)</span>
+          <input
+            className="text-input"
+            type="number"
+            inputMode="numeric"
+            min="0"
+            value={fatG}
+            onChange={(e) => setFatG(e.target.value)}
+            placeholder="25"
+          />
+        </label>
+        <label>
+          <span>C (g)</span>
+          <input
+            className="text-input"
+            type="number"
+            inputMode="numeric"
+            min="0"
+            value={carbG}
+            onChange={(e) => setCarbG(e.target.value)}
+            placeholder="8"
+          />
+        </label>
+      </div>
+
       <label className="field-label" htmlFor="meal-memo">
         メモ (任意)
       </label>
@@ -141,6 +216,10 @@ export function MealForm({ initial, onSubmit, onCancel }: Props) {
               tags,
               memo: memo.trim() || undefined,
               imageDataUrl,
+              calories: toNumberOrUndefined(calories),
+              proteinG: toNumberOrUndefined(proteinG),
+              fatG: toNumberOrUndefined(fatG),
+              carbG: toNumberOrUndefined(carbG),
             })
           }
         >

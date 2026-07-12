@@ -110,6 +110,12 @@ export function Suggest({ meals }: Props) {
               </span>
             ))}
           </div>
+          {result.calories != null ? (
+            <div className="meal-item-nutrition">
+              {result.calories}kcal ・ P{result.proteinG ?? 0} F
+              {result.fatG ?? 0} C{result.carbG ?? 0}
+            </div>
+          ) : null}
           {result.memo ? <div className="result-memo">{result.memo}</div> : null}
         </div>
       ) : (

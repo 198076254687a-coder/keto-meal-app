@@ -10,6 +10,10 @@ interface Props {
     tags: MealTag[];
     memo?: string;
     imageDataUrl?: string;
+    calories?: number;
+    proteinG?: number;
+    fatG?: number;
+    carbG?: number;
   }) => void;
   onUpdate: (id: string, patch: Partial<Meal>) => void;
   onDelete: (id: string) => void;
@@ -75,6 +79,12 @@ export function MealList({ meals, onAdd, onUpdate, onDelete }: Props) {
                       </span>
                     ))}
                   </div>
+                  {m.calories != null ? (
+                    <div className="meal-item-nutrition">
+                      {m.calories}kcal ・ P{m.proteinG ?? 0} F{m.fatG ?? 0} C
+                      {m.carbG ?? 0}
+                    </div>
+                  ) : null}
                   {m.memo ? <div className="result-memo">{m.memo}</div> : null}
                 </div>
                 <div className="meal-item-actions">
