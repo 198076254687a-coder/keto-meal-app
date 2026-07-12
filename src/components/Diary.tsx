@@ -4,6 +4,7 @@ import { calcTargets } from "../utils/nutrition";
 import { todayDateString } from "../utils/nutrition";
 import { NutrientMeter } from "./NutrientMeter";
 import { TrendChart } from "./TrendChart";
+import { PfcHistory } from "./PfcHistory";
 
 interface Props {
   meals: Meal[];
@@ -302,6 +303,16 @@ export function Diary({ meals, profile, entries, onAdd, onRemove }: Props) {
           entries={entries}
           targetCalories={targets.calories}
           goalPhase={profile.goalPhase}
+        />
+      ) : null}
+
+      {targets ? (
+        <PfcHistory
+          entries={entries}
+          targets={targets}
+          goalPhase={profile.goalPhase}
+          selectedDate={date}
+          onSelectDate={setDate}
         />
       ) : null}
     </div>

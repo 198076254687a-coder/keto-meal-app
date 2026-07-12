@@ -439,6 +439,70 @@ span.chip {
   margin-top: 4px;
 }
 
+.nutrient-meter-compact {
+  margin-bottom: 8px;
+}
+
+.nutrient-meter-compact .nutrient-meter-head {
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+
+.nutrient-meter-compact .nutrient-meter-value {
+  font-size: 11px;
+}
+
+.nutrient-meter-track-thin {
+  height: 6px;
+}
+
+/* PFC history */
+.pfc-history {
+  margin-top: 20px;
+}
+
+.pfc-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pfc-history-day {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.pfc-history-day-active {
+  border-color: var(--accent);
+}
+
+.pfc-history-day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.pfc-history-empty-tag {
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.5;
+}
+
+.pfc-history-day .nutrient-meter-compact:last-child {
+  margin-bottom: 0;
+}
+
 /* Trend chart */
 .trend-chart {
   margin-top: 4px;
